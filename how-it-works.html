@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works — LinkaMed</title>
+<meta name="description" content="See how one patient’s verified lab results, prescriptions and emergency details move safely between labs, hospitals and pharmacies across Nigeria.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<!-- Link preview (WhatsApp, LinkedIn, X, Facebook).
+     AFTER YOUR SITE IS LIVE: replace YOUR-USERNAME below with your GitHub username
+     (or your custom domain) in og:url and og:image. Previews need full https:// links. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkaMed">
+<meta property="og:title" content="How LinkaMed Works — One Patient, Three Facilities">
+<meta property="og:description" content="See how one patient’s verified lab results, prescriptions and emergency details move safely between labs, hospitals and pharmacies across Nigeria.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/linkamed/how-it-works.html">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/linkamed/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LinkaMed: One Health Record. Every Hospital. Wherever You Go.">
+<meta property="og:locale" content="en_NG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How LinkaMed Works — One Patient, Three Facilities">
+<meta name="twitter:description" content="See how one patient’s verified lab results, prescriptions and emergency details move safely between labs, hospitals and pharmacies across Nigeria.">
+<meta name="twitter:image" content="https://YOUR-USERNAME.github.io/linkamed/og-image.png">
+<meta name="theme-color" content="#0F172A">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+ <nav class="wrap nav" aria-label="Main">
+  <a href="index.html" class="logo" aria-label="LinkaMed home">
+   <img src="images/logo-mark.png" alt="" width="40" height="40" class="logo-mark">
+   LinkaMed
+  </a>
+  <ul id="menu">
+   <li><a href="how-it-works.html" aria-current="page">How It Works</a></li>
+   <li><a href="index.html#card">The LinkaMed Card</a></li>
+   <li><a href="index.html#partners">For Hospitals &amp; HMOs</a></li>
+   <li><a href="research.html">Current Stage &amp; Research</a></li>
+   <li><a href="index.html#contact">Partner With Us</a></li>
+  </ul>
+  <a href="index.html#contact" class="btn btn-p">Join Pilot Network</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+ </nav>
+</header>
+
+<main id="top">
+<section class="rbanner">
+ <div class="wrap">
+  <span class="badge">Patient-Owned Health Interoperability</span>
+  <h1>Your Medical History Moves With You—Across Every Hospital, Lab, and City.</h1>
+  <p class="lead">See how LinkaMed uses decentralized identity and cryptographic verification (with zero crypto tokens) to let patients, hospitals, diagnostic labs, and pharmacies share trusted medical records safely.</p>
+  <p class="concept">LinkaMed is being conceptualized within the Venture Lab of <a href="https://ipaceconcepts.com.ng" target="_blank" rel="noopener">iPace Concepts</a>. This page shows the design we are validating in our Phase 1 field research.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>One patient, three facilities, no repeated tests</h2>
+  <p class="lead">Follow Amina, a student who gets tested in Ogun State, sees a specialist in another state, and fills her prescription, without carrying a paper folder.</p>
+  <ol class="journey">
+   <li class="stop">
+    <img class="photo" src="images/journey-lab.jpg" alt="Lab scientist taking a blood sample at a diagnostic lab" width="900" height="600" loading="lazy">
+    <div class="stop-body"><span class="stop-n">Stop 1</span><div class="cities-l"><span>Ota</span><span>Abeokuta</span></div><h3>Onboarding and diagnosis at a lab</h3><p>Amina is onboarded at a partner diagnostic lab and receives her physical LinkaMed Smart Card. She completes a blood panel. The licensed lab scientist signs the result digitally, and it goes straight to Amina’s LinkaMed wallet.</p></div>
+   </li>
+   <li class="stop">
+    <img class="photo" src="images/journey-hospital.jpg" alt="Doctor consulting a patient in a hospital" width="900" height="600" loading="lazy">
+    <div class="stop-body"><span class="stop-n">Stop 2</span><div class="cities-l"><span>Lagos</span><span>Ilorin</span></div><h3>Specialist consultation in another city</h3><p>Weeks later, Amina visits a new hospital in another state. Instead of repeating tests, she taps her LinkaMed Card and approves access. The doctor pulls the verified lab result from Stop 1 and can trust it immediately.</p></div>
+   </li>
+   <li class="stop">
+    <img class="photo" src="images/journey-pharmacy.jpg" alt="Pharmacist dispensing medicine at a pharmacy counter" width="900" height="600" loading="lazy">
+    <div class="stop-body"><span class="stop-n">Stop 3</span><div class="cities-l"><span>Any partner pharmacy</span></div><h3>Pharmacy dispensing and emergency protection</h3><p>The doctor issues a tamper-proof digital prescription. Amina scans it at a partner pharmacy, which blocks fake or duplicate prescriptions.</p><p class="em-note"><strong>If an emergency happens while she travels,</strong> ER doctors can read her blood group, genotype and allergies straight from the physical card, even offline.</p></div>
+   </li>
+  </ol>
+ </div>
+</section>
+
+<section class="how">
+ <div class="wrap">
+  <h2>Under the hood: our decentralized trust architecture</h2>
+  <p class="lead">In plain English: your records are signed by the people who created them, stored privately, and opened only with your approval. Here is the technology that makes that possible.</p>
+  <div class="grid2">
+   <article class="prob arch"><h3>Patient-controlled decentralized identity</h3><p class="std">W3C Decentralized Identifiers (DIDs)</p><p>Centralized hospital databases lock your records inside one facility. With LinkaMed, every patient owns a personal Decentralized Identifier (did:linkamed), while accredited hospitals, labs and pharmacies hold verified institutional identities.</p></article>
+   <article class="prob arch"><h3>Tamper-proof records in a global standard</h3><p class="std">Verifiable Credentials (VCs) &amp; HL7 FHIR</p><p>Every lab report or prescription is formatted to the global HL7 FHIR healthcare standard and signed twice: by the licensed practitioner and by the facility. Any hospital nationwide can check that it is authentic.</p></article>
+   <article class="prob arch"><h3>Zero medical data on-chain</h3><p class="std">Designed for NDPA 2023 &amp; GAID 2025</p><p>Medical files stay encrypted off-chain in secure Nigerian-hosted vaults, so patients keep full privacy and their legal right to erasure. Only anonymous cryptographic hashes, issuer registries and access audit logs are anchored on a low-cost Layer-2 blockchain. No crypto tokens, no speculative coins.</p></article>
+   <article class="prob arch"><h3>Prove only what’s needed, and never get locked out</h3><p class="std">Zero-Knowledge Proofs (ZKPs) &amp; 3-factor recovery</p><p>Prove one fact, like fitness-to-work or genotype, to an employer or school without opening your whole medical folder. Lost your phone or card? Recover your account with a tokenized NIMC vNIN, a phone OTP and your security questions.</p></article>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Paper folders and siloed systems vs. LinkaMed</h2>
+  <div class="cmp-wrap">
+   <table class="cmp">
+    <thead><tr><th scope="col"><span class="sr">Attribute</span></th><th scope="col">Traditional paper / siloed EMRs</th><th scope="col" class="lm">LinkaMed network</th></tr></thead>
+    <tbody><tr><th scope="row">Who controls the data</th><td><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>The hospital that holds the folder or database</td><td class="lm"><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>You, the patient. Each facility needs your approval</td></tr><tr><th scope="row">Cross-hospital portability</th><td><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Start over at every new hospital or city</td><td class="lm"><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Verified records follow you to any partner facility</td></tr><tr><th scope="row">Emergency offline access</th><td><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>None. ER teams work blind</td><td class="lm"><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Blood group, genotype and allergies readable from your card, even offline</td></tr><tr><th scope="row">Fake lab results &amp; HMO claims</th><td><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Paper is easy to forge; claims checked by hand</td><td class="lm"><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Each record is signed by the practitioner and facility, so forgeries fail the check</td></tr><tr><th scope="row">Privacy compliance</th><td><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Folders on open shelves; little audit trail</td><td class="lm"><span class="cmp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Designed in line with NDPA 2023, with consent and an access log for every view</td></tr></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="rbox">
+   <h2>See where we are, or talk to us</h2>
+   <p class="lead">Hospitals, diagnostic labs, HMOs and patients: explore our current research and pilot stage, or reach out directly.</p>
+   <div class="btns" style="margin-top:22px">
+    <a href="research.html" class="btn btn-p">Explore Current Stage &amp; Research</a>
+    <a href="mailto:linkamed.info@gmail.com?subject=LinkaMed%20Inquiry" class="btn btn-s" style="color:#5EEAD4;border-color:#5EEAD4">Email linkamed.info@gmail.com</a>
+    <a href="https://wa.me/2349065713645" target="_blank" rel="noopener" class="btn btn-wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 2 1-.4 1.4c-3.6.4-7.9-3.9-7.5-7.5L10.2 7l1 2z"/></svg>Message Us on WhatsApp</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <img src="images/logo.png" alt="LinkaMed logo" width="120" height="96" class="foot-logo" loading="lazy">
+  <p><strong>LinkaMed</strong> — Portable, Patient-Centered Health Interoperability.</p>
+  <p>A project being conceptualized within the Venture Lab of <a href="https://ipaceconcepts.com.ng" target="_blank" rel="noopener">iPace Concepts</a> • Designed in line with NDPA 2023.</p>
+  <p><a href="how-it-works.html">How It Works</a> | <a href="research.html">Current Stage &amp; Research</a> | <a href="privacy.html">Privacy &amp; Data</a> | Contact: <a href="mailto:linkamed.info@gmail.com">linkamed.info@gmail.com</a> | WhatsApp: <a href="https://wa.me/2349065713645" target="_blank" rel="noopener">+234 906 571 3645</a> | © 2026–2027 LinkaMed, an iPace Concepts Venture Lab project.</p>
+ </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2349065713645" target="_blank" rel="noopener" aria-label="Message LinkaMed on WhatsApp" title="Message us on WhatsApp"><span style="color:#0F172A"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 2 1-.4 1.4c-3.6.4-7.9-3.9-7.5-7.5L10.2 7l1 2z"/></svg></span></a>
+
+<script src="script.js"></script>
+</body>
+</html>
