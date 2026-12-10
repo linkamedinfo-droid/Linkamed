@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Demo — LinkaMed</title>
+<meta name="description" content="Explore an interactive concept preview of the LinkaMed emergency card, patient health wallet and clinic portal. LinkaMed is in its research and prototyping phase.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<!-- AFTER YOUR SITE IS LIVE: replace YOUR-USERNAME below with your GitHub username (or custom domain). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkaMed">
+<meta property="og:title" content="LinkaMed — Product Demo (Concept Preview)">
+<meta property="og:description" content="Try the LinkaMed concept in your browser: the offline emergency card, the patient wallet and the clinic portal.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/linkamed/demo.html">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/linkamed/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LinkaMed: One Health Record. Every Hospital. Wherever You Go.">
+<meta property="og:locale" content="en_NG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LinkaMed — Product Demo (Concept Preview)">
+<meta name="twitter:description" content="Try the LinkaMed concept in your browser: the offline emergency card, the patient wallet and the clinic portal.">
+<meta name="twitter:image" content="https://YOUR-USERNAME.github.io/linkamed/og-image.png">
+<meta name="theme-color" content="#0F172A">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ---------- demo.html only ---------- */
+.stage-notice{background:#FFFBEB;border:1px solid #FCD34D;border-left:6px solid #D97706;border-radius:var(--r);padding:24px 26px;max-width:900px}
+.status-badge{display:inline-flex;align-items:center;gap:8px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.status-badge i{width:9px;height:9px;border-radius:50%;background:#D97706;display:inline-block}
+.stage-notice p{color:#451A03;max-width:75ch}
+.demo-sec{padding-top:48px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:28px 0 28px}
+.tab{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:12px 18px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;border-radius:8px 8px 0 0}
+.tab:hover{color:var(--navy);background:var(--slate)}
+.tab[aria-selected="true"]{color:var(--teal-dk);border-bottom-color:var(--teal)}
+.panel[hidden]{display:none}
+.panel-intro{color:var(--muted);max-width:68ch;margin-bottom:24px}
+.sample-note{font-size:.88rem;color:var(--muted);margin-top:18px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:900px){.demo-grid{grid-template-columns:1fr}}
+.cardstack{display:grid;gap:22px;justify-items:center}
+.cardstack figure{width:100%;max-width:400px}
+.cardstack figcaption{font-size:.88rem;color:var(--muted);margin-bottom:8px;font-weight:600}
+.cardstack .smart{max-width:400px}
+.toggle-btn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:10px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:4px}
+.toggle-btn:hover{background:#1E293B}
+.toggle-btn[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson)}
+.toggle-btn .dot{width:10px;height:10px;border-radius:50%;background:#94A3B8}
+.toggle-btn[aria-pressed="true"] .dot{background:#fff}
+.er-screen{border:3px solid var(--navy);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 14px 34px rgba(15,23,42,.18);max-width:460px}
+.er-idle{padding:48px 28px;text-align:center;color:var(--muted)}
+.er-idle .ring{width:64px;height:64px;border-radius:50%;border:3px dashed var(--line);margin:0 auto 14px;display:grid;place-items:center}
+.er-head{background:var(--crimson);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.er-head small{font-weight:600;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:999px}
+.er-body{padding:18px}
+.er-who{font-weight:800;font-size:1.15rem}
+.er-who span{display:block;font-weight:500;font-size:.85rem;color:var(--muted)}
+.er-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.er-cell{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--slate)}
+.er-cell small{display:block;color:var(--muted);font-size:.78rem}
+.er-cell b{font-size:1.4rem}
+.er-cell.warn{background:#FEF2F2;border-color:#FCA5A5;grid-column:1/-1}
+.er-cell.warn b{color:var(--crimson)}
+.er-cell.wide{grid-column:1/-1}
+.er-cell.wide b{font-size:1.05rem}
+.er-ok{display:flex;gap:10px;align-items:flex-start;background:#F0FDFA;border:1px solid #99F6E4;border-radius:10px;padding:10px 12px;font-size:.88rem;color:#134E4A}
+.phone-col{display:grid;gap:18px;justify-items:center}
+.phone{width:100%;max-width:340px;border:10px solid var(--navy);border-radius:38px;background:var(--slate);overflow:hidden;box-shadow:0 14px 34px rgba(15,23,42,.22)}
+.ph-top{background:var(--navy);color:#fff;padding:18px 18px 16px}
+.ph-top small{color:#94A3B8;display:block}
+.ph-top strong{font-size:1.05rem}
+.ph-body{padding:14px;display:grid;gap:14px;font-size:.88rem}
+.ph-sec h4{font-size:.92rem;margin-bottom:2px}
+.ph-sec>p{color:var(--muted);font-size:.78rem;margin-bottom:8px}
+.rec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.rec b{display:block;font-size:.86rem;line-height:1.3}
+.rec span{color:var(--muted);font-size:.78rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:6px}
+.tag.ver{background:#CCFBF1;color:#115E59}
+.tag.self{background:#F1F5F9;color:#475569;border:1px solid var(--line)}
+.consent{border-radius:12px;padding:12px;border:2px solid #FCD34D;background:#FFFBEB}
+.consent.granted{border-color:#5EEAD4;background:#F0FDFA}
+.consent b{display:block;margin-bottom:2px}
+.consent p{font-size:.8rem;color:#475569;margin-bottom:8px}
+.consent .row{display:flex;gap:8px}
+.mini{border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
+.mini.go{background:var(--teal);color:#fff}
+.mini.no{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.log{font-size:.78rem;color:var(--muted);margin-top:8px}
+.desk{border:1px solid #CBD5E1;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(15,23,42,.14)}
+.desk-bar{background:#E2E8F0;padding:9px 14px;display:flex;gap:7px;align-items:center}
+.desk-bar i{width:11px;height:11px;border-radius:50%;background:#94A3B8;display:block}
+.desk-bar span{margin-left:10px;background:#fff;border-radius:6px;padding:2px 12px;font-size:.78rem;color:var(--muted)}
+.desk-app{display:grid;grid-template-columns:190px 1fr;min-height:420px}
+@media (max-width:760px){.desk-app{grid-template-columns:1fr}.side{display:none}}
+.side{background:var(--navy);color:#CBD5E1;padding:18px 14px;font-size:.88rem;display:grid;gap:4px;align-content:start}
+.side b{color:#fff;font-size:1rem;margin-bottom:10px;display:block}
+.side b span{color:#5EEAD4}
+.side a{padding:8px 10px;border-radius:8px;color:#CBD5E1;text-decoration:none;pointer-events:none}
+.side a.on{background:#134E4A;color:#fff}
+.main{padding:20px;display:grid;gap:16px;align-content:start;min-width:0}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search div{flex:1;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--slate);font-size:.92rem}
+.pt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pt small{color:var(--muted);display:block}
+.hist{width:100%;border-collapse:collapse;font-size:.88rem}
+.hist th,.hist td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.hist th{color:var(--muted);font-size:.78rem}
+.hist-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.issue{border:1px dashed var(--teal);border-radius:10px;padding:14px;background:#F0FDFA}
+.issue p{color:var(--muted);font-size:.88rem;margin:4px 0 10px}
+.signed{margin-top:12px;border-radius:10px;background:#fff;border:1px solid #5EEAD4;padding:12px;font-size:.88rem}
+.signed[hidden]{display:none}
+.cta-box{background:var(--navy);color:#fff;border-radius:16px;padding:40px}
+.cta-box .lead{color:#CBD5E1}
+.cta-box .who-for span{background:#134E4A;color:#99F6E4}
+</style>
+</head>
+<body>
+
+<header>
+ <nav class="wrap nav" aria-label="Main">
+  <a href="index.html" class="logo" aria-label="LinkaMed home">
+   <img src="images/logo-mark.png" alt="" width="40" height="40" class="logo-mark">
+   LinkaMed
+  </a>
+  <ul id="menu">
+   <li><a href="how-it-works.html">How It Works</a></li>
+   <li><a href="demo.html" aria-current="page">Product Demo</a></li>
+   <li><a href="index.html#card">The LinkaMed Card</a></li>
+   <li><a href="index.html#partners">For Hospitals &amp; HMOs</a></li>
+   <li><a href="research.html">Current Stage &amp; Research</a></li>
+   <li><a href="index.html#contact">Partner With Us</a></li>
+  </ul>
+  <a href="index.html#contact" class="btn btn-p">Join Pilot Network</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+ </nav>
+</header>
+
+<main id="top">
+<section class="rbanner">
+ <div class="wrap">
+  <span class="badge">Product Demo • Concept Preview</span>
+  <h1>Try the LinkaMed concept in your browser</h1>
+  <p class="lead">Tap through the emergency card, the patient wallet and the clinic portal to see how verified records could follow a patient from lab to hospital to ER.</p>
+  <p class="concept">LinkaMed is being conceptualized within the Venture Lab of <a href="https://ipaceconcepts.com.ng" target="_blank" rel="noopener">iPace Concepts</a>. Everything on this page is an illustrative mockup with sample data.</p>
+ </div>
+</section>
+
+<section class="demo-sec">
+ <div class="wrap">
+  <div class="stage-notice" role="note" aria-label="Current product stage">
+   <span class="status-badge"><i aria-hidden="true"></i>Current Status: Research &amp; Idea / Prototyping Phase</span>
+   <p>LinkaMed is currently in the active field research, validation, and early prototyping phase. While our live clinical software and physical NFC/QR smart cards are currently under development ahead of our closed pilot, you can explore the interactive concept preview below to see how LinkaMed will work for patients, hospitals, diagnostic labs, and emergency responders.</p>
+  </div>
+
+  <h2 style="margin-top:48px">Interactive concept walkthrough</h2>
+  <div class="tabs" role="tablist" aria-label="Concept preview">
+   <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">1. Emergency card</button>
+   <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">2. Patient wallet</button>
+   <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">3. Clinic &amp; lab portal</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+   <p class="panel-intro">The card carries a small emergency payload that ER staff can read by tap or scan with no internet connection. Press the button to simulate a scan in an ER with no network.</p>
+   <div class="demo-grid">
+    <div class="cardstack">
+     <figure>
+      <figcaption>Front</figcaption>
+      <div class="smart front">
+       <div class="top">
+        <span class="card-brand"><img src="images/logo-mark.png" alt="" width="30" height="30">LinkaMed</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" aria-label="NFC tap"><path d="M6 8a6 6 0 0 1 0 8M10 5a10 10 0 0 1 0 14M14 3a13 13 0 0 1 0 18"/></svg>
+       </div>
+       <div class="chip"></div>
+       <div class="id">LKM-NG-00482</div>
+       <div class="name">Adebayo Tunde • Health Card Holder</div>
+      </div>
+     </figure>
+     <figure>
+      <figcaption>Back</figcaption>
+      <div class="smart back">
+       <div class="em-bar"><span>EMERGENCY INFO</span><span>Scan or tap</span></div>
+       <div class="em-body">
+        <dl>
+         <dt>Card ID</dt><dd>LKM-NG-00482</dd>
+         <dt>Holder</dt><dd>Adebayo Tunde</dd>
+         <dt>Blood group</dt><dd>O+</dd>
+         <dt>Allergy</dt><dd class="red">Penicillin</dd>
+        </dl>
+        <div class="qr" aria-hidden="true"></div>
+       </div>
+      </div>
+     </figure>
+    </div>
+    <div>
+     <button type="button" class="toggle-btn" id="scanBtn" aria-pressed="false" aria-controls="erScreen"><span class="dot" aria-hidden="true"></span><span id="scanLabel">Simulate Offline ER Scan</span></button>
+     <div class="er-screen" id="erScreen" aria-live="polite" style="margin-top:18px">
+      <div class="er-idle" id="erIdle"><div class="ring" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 0 8M10 5a10 10 0 0 1 0 14M14 3a13 13 0 0 1 0 18"/></svg></div>Waiting for a card.<br>Press “Simulate Offline ER Scan”.</div>
+      <div id="erData" hidden>
+       <div class="er-head"><span>EMERGENCY PROFILE</span><small>Offline</small></div>
+       <div class="er-body">
+        <div class="er-who">Adebayo Tunde<span>Card ID LKM-NG-00482</span></div>
+        <div class="er-grid">
+         <div class="er-cell"><small>Blood Group</small><b>O+</b></div>
+         <div class="er-cell"><small>Genotype</small><b>AA</b></div>
+         <div class="er-cell warn"><small>Severe Allergy</small><b>Penicillin</b></div>
+         <div class="er-cell wide"><small>Emergency Contact</small><b>+234 80X XXX XXXX</b></div>
+        </div>
+        <div class="er-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><strong>Verified Offline Payload — No Internet Required.</strong></span></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <p class="sample-note">Sample holder and card number. This is a design preview, not a working card.</p>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+   <p class="panel-intro">The wallet keeps two things apart: records signed by accredited facilities, and details the patient entered themselves. A hospital sees full records only after the patient approves.</p>
+   <div class="demo-grid">
+    <div class="phone-col">
+     <div class="phone" aria-label="Phone mockup of the LinkaMed patient wallet">
+      <div class="ph-top"><small>LinkaMed Wallet</small><strong>Adebayo Tunde</strong><small>Card ID LKM-NG-00482</small></div>
+      <div class="ph-body">
+       <div class="ph-sec">
+        <h4>Verified Clinical Records</h4>
+        <p>Signed by accredited facilities</p>
+        <div class="rec"><b>Complete Blood Count &amp; Malaria Parasite Test</b><span>Verified by Partner Lab (Ota)</span><br><span class="tag ver">✔ Verified</span></div>
+        <div class="rec"><b>Outpatient Prescription</b><span>Verified by Partner Clinic (Ilorin)</span><br><span class="tag ver">✔ Verified</span></div>
+       </div>
+       <div class="ph-sec">
+        <h4>Self-Asserted Emergency Profile</h4>
+        <p>Entered by you, not clinically verified</p>
+        <div class="rec"><b>Emergency contact</b><span>+234 80X XXX XXXX</span><br><span class="tag self">Self-asserted</span></div>
+        <div class="rec"><b>Basic demographics</b><span>Adebayo Tunde • Male • Lagos</span><br><span class="tag self">Self-asserted</span></div>
+       </div>
+       <div class="consent" id="consent" aria-live="polite">
+        <b id="cTitle">Access request</b>
+        <p id="cText">Sample General Hospital, Lagos is asking for temporary read access to your verified records.</p>
+        <div class="row" id="cBtns"><button type="button" class="mini go" id="cApprove">Approve 24 hours</button><button type="button" class="mini no" id="cDecline">Decline</button></div>
+        <div class="log" id="cLog" hidden></div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div>
+     <button type="button" class="toggle-btn" id="consentBtn" aria-pressed="false" aria-controls="consent"><span class="dot" aria-hidden="true"></span><span id="consentLabel">Simulate Consent Approval</span></button>
+     <h3 style="margin-top:26px">What this shows</h3>
+     <ul class="feat">
+      <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span><div><strong>Clear labels on trust</strong><span>Verified records and self-entered details never mix.</span></div></li>
+      <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span><div><strong>Time-limited access</strong><span>A new hospital gets read access for a set period, and the patient can end it earlier.</span></div></li>
+      <li><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></span><div><strong>An access log</strong><span>Every approval is recorded where the patient can see it.</span></div></li>
+     </ul>
+    </div>
+   </div>
+   <p class="sample-note">Sample patient and sample records. Facility names describe the type of partner, not confirmed partners.</p>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+   <p class="panel-intro">A lab scientist or doctor looks up a patient card, sees verified history from other cities, and signs a new result. Press “Issue signed result” to see the last step.</p>
+   <div class="desk" role="img" aria-label="Desktop mockup of the LinkaMed Pro dashboard">
+    <div class="desk-bar"><i></i><i></i><i></i><span>pro.linkamed (concept preview)</span></div>
+    <div class="desk-app">
+     <div class="side"><b>Linka<span>Med</span> Pro</b><a class="on">Patient lookup</a><a>Results</a><a>Prescriptions</a><a>Access log</a></div>
+     <div class="main">
+      <div class="search"><div>Card ID: LKM-NG-00482</div><span class="btn btn-p" style="padding:9px 18px;pointer-events:none">Look up card</span></div>
+      <div class="pt"><div><strong>Adebayo Tunde</strong><small>Card ID LKM-NG-00482 • Consent granted by patient (sample)</small></div><span class="tag ver">✔ Identity matched</span></div>
+      <div>
+       <h3 style="font-size:1rem">Verified history across cities</h3>
+       <div class="hist-wrap"><table class="hist">
+        <thead><tr><th>Record</th><th>Issued by</th><th>Status</th></tr></thead>
+        <tbody>
+         <tr><td>Complete Blood Count &amp; Malaria Parasite Test</td><td>Partner Lab, Ota</td><td><span class="tag ver">✔ Verified</span></td></tr>
+         <tr><td>Outpatient Prescription</td><td>Partner Clinic, Ilorin</td><td><span class="tag ver">✔ Verified</span></td></tr>
+        </tbody>
+       </table></div>
+      </div>
+      <div class="issue">
+       <strong>New result: Widal Test</strong>
+       <p>Review the entry, then sign it with your practitioner and facility identity. It goes to the patient’s wallet.</p>
+       <button type="button" class="btn btn-p" id="signBtn" style="padding:10px 18px">Issue signed result</button>
+       <div class="signed" id="signed" hidden aria-live="polite"><strong>✔ Result signed and sent</strong><br>Signed by: Lab Scientist and Partner Lab (sample). Delivered to Adebayo Tunde’s wallet in seconds.</div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <p class="sample-note">LinkaMed Pro is a concept preview with sample data. It is not a working clinical system.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="cta-box">
+   <h2>Join the pilot waitlist or give us feedback</h2>
+   <p class="lead">We are inviting hospitals, diagnostic labs, HMOs and patients to take part in our ongoing field research and pilot onboarding. Tell us what works and what is missing.</p>
+   <div class="who-for"><span>Hospitals</span><span>Diagnostic labs</span><span>HMOs</span><span>Patients</span></div>
+   <div class="btns" style="margin-top:22px">
+    <a href="research.html" class="btn btn-p">Join Field Research &amp; Pilot Onboarding</a>
+    <a href="https://wa.me/2349065713645" target="_blank" rel="noopener" class="btn btn-wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 2 1-.4 1.4c-3.6.4-7.9-3.9-7.5-7.5L10.2 7l1 2z"/></svg>WhatsApp +234 906 571 3645</a>
+    <a href="mailto:linkamed.info@gmail.com?subject=LinkaMed%20Demo%20Feedback" class="btn btn-s" style="color:#5EEAD4;border-color:#5EEAD4">Email linkamed.info@gmail.com</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <img src="images/logo.png" alt="LinkaMed logo" width="120" height="96" class="foot-logo" loading="lazy">
+  <p><strong>LinkaMed</strong> — Portable, Patient-Centered Health Interoperability.</p>
+  <p>A project being conceptualized within the Venture Lab of <a href="https://ipaceconcepts.com.ng" target="_blank" rel="noopener">iPace Concepts</a> • Designed in line with NDPA 2023.</p>
+  <p><a href="how-it-works.html">How It Works</a> | <a href="demo.html">Product Demo</a> | <a href="research.html">Current Stage &amp; Research</a> | <a href="privacy.html">Privacy &amp; Data</a> | Contact: <a href="mailto:linkamed.info@gmail.com">linkamed.info@gmail.com</a> | WhatsApp: <a href="https://wa.me/2349065713645" target="_blank" rel="noopener">+234 906 571 3645</a> | © 2026–2027 LinkaMed, an iPace Concepts Venture Lab project.</p>
+ </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/2349065713645" target="_blank" rel="noopener" aria-label="Message LinkaMed on WhatsApp" title="Message us on WhatsApp"><span style="color:#0F172A"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 2 1-.4 1.4c-3.6.4-7.9-3.9-7.5-7.5L10.2 7l1 2z"/></svg></span></a>
+
+<script src="script.js"></script>
+<script>
+(function(){
+ // Tabs
+ var tabs=[].slice.call(document.querySelectorAll('.tab'));
+ function show(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+ tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){show(t)});
+  t.addEventListener('keydown',function(e){
+   var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+   if(n===null)return;e.preventDefault();n=(n+tabs.length)%tabs.length;tabs[n].focus();show(tabs[n]);
+  });
+ });
+ // Offline ER scan
+ var sb=document.getElementById('scanBtn');
+ sb.addEventListener('click',function(){
+  var on=sb.getAttribute('aria-pressed')!=='true';
+  sb.setAttribute('aria-pressed',on);
+  document.getElementById('erData').hidden=!on;
+  document.getElementById('erIdle').hidden=on;
+  document.getElementById('scanLabel').textContent=on?'Reset scan':'Simulate Offline ER Scan';
+ });
+ // Consent
+ var cb=document.getElementById('consentBtn'),box=document.getElementById('consent');
+ function setConsent(on){
+  cb.setAttribute('aria-pressed',on);
+  box.classList.toggle('granted',on);
+  document.getElementById('cTitle').textContent=on?'Access granted':'Access request';
+  document.getElementById('cText').textContent=on?'Sample General Hospital, Lagos can read your verified records for 24 hours. You can end access at any time.':'Sample General Hospital, Lagos is asking for temporary read access to your verified records.';
+  document.getElementById('cBtns').innerHTML=on?'<button type="button" class="mini no" id="cRevoke">End access now</button>':'<button type="button" class="mini go" id="cApprove">Approve 24 hours</button><button type="button" class="mini no" id="cDecline">Decline</button>';
+  var lg=document.getElementById('cLog');lg.hidden=!on;lg.textContent=on?'Logged: you approved Sample General Hospital, Lagos.':'';
+  document.getElementById('consentLabel').textContent=on?'Reset consent demo':'Simulate Consent Approval';
+ }
+ cb.addEventListener('click',function(){setConsent(cb.getAttribute('aria-pressed')!=='true')});
+ box.addEventListener('click',function(e){
+  if(e.target.id==='cApprove')setConsent(true);
+  else if(e.target.id==='cRevoke'||e.target.id==='cDecline')setConsent(false);
+ });
+ // Issue signed result
+ document.getElementById('signBtn').addEventListener('click',function(){
+  var s=document.getElementById('signed');s.hidden=false;this.textContent='Result issued';this.disabled=true;
+ });
+})();
+</script>
+</body>
+</html>
