@@ -200,3 +200,10 @@ footer p+p{margin-top:6px}
 @media (prefers-reduced-motion:reduce){
  .flip-inner{transition:none}
 }
+
+/* ---------- nav: room for the Product Demo link ---------- */
+@media (min-width:1121px){.nav ul{gap:16px}.nav ul a{font-size:.9rem}}
+@media (max-width:1120px){
+ .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#fff;padding:16px 20px;border-bottom:1px solid var(--line)}
+ .nav ul.open{display:flex}.menu-btn{display:block}.nav .btn{display:none}
+}
