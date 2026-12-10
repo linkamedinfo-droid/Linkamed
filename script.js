@@ -41,4 +41,19 @@
    l.href=ok?url.replace('?embedded=true',''):'mailto:'+email+'?subject=LinkaMed%20Research%20Survey';
   }
  }
+
+ // Flip card (index.html)
+ var card=document.getElementById('cardFlip');
+ if(card){
+  var fbtn=document.getElementById('flipBtn'),flab=document.getElementById('flipLabel');
+  function flip(){
+   var on=card.classList.toggle('is-flipped');
+   card.setAttribute('aria-pressed',on);
+   card.setAttribute('aria-label',card.getAttribute(on?'data-back':'data-front'));
+   flab.textContent=on?'See the front':'See the emergency side';
+  }
+  card.addEventListener('click',flip);
+  card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+  fbtn.addEventListener('click',flip);
+ }
 })();
