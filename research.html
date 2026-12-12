@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Phase 1 field research and pilot onboarding across Ogun, Lagos and Kwara. Labs, clinics, HMOs and patients: take our short survey.">
 <meta name="twitter:image" content="https://YOUR-USERNAME.github.io/linkamed/og-image.png">
 <meta name="theme-color" content="#0F172A">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -37,7 +37,6 @@
   </a>
   <ul id="menu">
    <li><a href="how-it-works.html">How It Works</a></li>
-   <li><a href="demo.html">Product Demo</a></li>
    <li><a href="index.html#card">The LinkaMed Card</a></li>
    <li><a href="index.html#partners">For Hospitals &amp; HMOs</a></li>
    <li><a href="research.html" aria-current="page">Current Stage &amp; Research</a></li>
@@ -87,28 +86,37 @@
 
 <section id="survey" class="survey">
  <div class="wrap">
-  <div class="scard">
-   <h2>Participate in our field survey</h2>
-   <p class="lead">Your answers shape what LinkaMed builds. It takes a few minutes and goes straight to our research team.</p>
-   <div class="who-for"><span>Diagnostic labs</span><span>Clinic directors</span><span>HMO officers</span><span>Pharmacists</span><span>Patients &amp; students</span></div>
-   <p class="snote">Answers go to a Google Form. See how we handle them in our <a href="privacy.html">Privacy &amp; Data</a> notice.</p>
+  <h2>Take part in our field survey</h2>
+  <p class="lead">Choose the group that fits you best. Each survey opens in its own page, takes about 5 minutes, and goes straight to our research team.</p>
 
-   <!-- =====================================================================
-        PASTE YOUR GOOGLE FORM LINKS HERE (2 places):
-        1) data-form-embed: In Google Forms, click Send → the  < >  (embed) tab
-           → copy ONLY the src URL inside the iframe code. It looks like:
-           https://docs.google.com/forms/d/e/XXXXXXXX/viewform?embedded=true
-        2) href on the "Open Research Survey in New Tab" button: the normal
-           form link (Send → link icon), e.g. https://forms.gle/XXXXXXX
-        Until you paste them, the page shows a "survey opening soon" note.
-        ===================================================================== -->
-   <div class="frame-wrap" id="frameWrap" data-form-embed="https://docs.google.com/forms/d/e/1FAIpQLSepqLZEFWutM7uhBcV5CG8_cPwxB27EzkCmGihO4BuupEWQlQ/viewform?embedded=true">
-    <div class="frame-empty"><div><strong>The survey form opens here soon.</strong><br>Meanwhile, reach us by email or WhatsApp below.</div></div>
-   </div>
-   <div class="btns" style="margin-top:20px">
-    <a id="formLink" href="https://forms.gle/yEYM4WJxbHiDYAbQ8" target="_blank" rel="noopener" class="btn btn-p">Open Research Survey in New Tab</a>
-   </div>
+  <!-- Survey links: each card below points to its Google Form SHARE link. To change one, edit the href. -->
+  <div class="form-cards">
+    <a class="form-card" href="https://forms.gle/cyuJW9AvBx6oPmrh9" target="_blank" rel="noopener">
+     <span class="fc-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+     <h3>Patients, Students &amp; Travelers</h3>
+     <p>Tell us how you keep records when you move cities, and whether an emergency card would help you.</p>
+     <span class="fc-go">Take the survey <span aria-hidden="true">→</span><small>About 5 min</small></span>
+    </a>
+    <a class="form-card" href="https://forms.gle/BAyBUjTuSWJQM4B36" target="_blank" rel="noopener">
+     <span class="fc-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 10h4a1 1 0 0 1 1 1v10M2 21h20M9 8v4M7 10h4"/></svg></span>
+     <h3>Hospitals, Doctors &amp; Medical Practitioners</h3>
+     <p>Share how patient records move between facilities, and what you need in an emergency.</p>
+     <span class="fc-go">Take the survey <span aria-hidden="true">→</span><small>About 5 min</small></span>
+    </a>
+    <a class="form-card" href="https://forms.gle/PYZ6Pfmr6KGA4ypQ9" target="_blank" rel="noopener">
+     <span class="fc-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+     <h3>HMOs &amp; Insurance Firms</h3>
+     <p>Tell us how you verify claims today, especially for patients treated in another state.</p>
+     <span class="fc-go">Take the survey <span aria-hidden="true">→</span><small>About 5 min</small></span>
+    </a>
+    <a class="form-card" href="https://forms.gle/SApHbdyrQ3DyAuyLA" target="_blank" rel="noopener">
+     <span class="fc-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3"/><path d="M7 15h10"/></svg></span>
+     <h3>Labs, Lab Scientists &amp; Pharmacies</h3>
+     <p>Share how you deliver results and prescriptions, and where repeat tests and fake prescriptions come from.</p>
+     <span class="fc-go">Take the survey <span aria-hidden="true">→</span><small>About 5 min</small></span>
+    </a>
   </div>
+  <p class="snote">Answers go to Google Forms. See how we handle them in our <a href="privacy.html">Privacy &amp; Data</a> notice.</p>
  </div>
 </section>
 
@@ -131,12 +139,12 @@
   <img src="images/logo.png" alt="LinkaMed logo" width="120" height="96" class="foot-logo" loading="lazy">
   <p><strong>LinkaMed</strong> — Portable, Patient-Centered Health Interoperability.</p>
   <p>A project being conceptualized within the Venture Lab of <a href="https://ipaceconcepts.com.ng" target="_blank" rel="noopener">iPace Concepts</a> • Designed in line with NDPA 2023.</p>
-  <p><a href="how-it-works.html">How It Works</a> | <a href="demo.html">Product Demo</a> | <a href="research.html">Current Stage &amp; Research</a> | <a href="privacy.html">Privacy &amp; Data</a> | Contact: <a href="mailto:linkamed.info@gmail.com">linkamed.info@gmail.com</a> | WhatsApp: <a href="https://wa.me/2349065713645" target="_blank" rel="noopener">+234 906 571 3645</a> | © 2026–2027 LinkaMed, an iPace Concepts Venture Lab project.</p>
+  <p><a href="how-it-works.html">How It Works</a> | <a href="research.html">Current Stage &amp; Research</a> | <a href="privacy.html">Privacy &amp; Data</a> | Contact: <a href="mailto:linkamed.info@gmail.com">linkamed.info@gmail.com</a> | WhatsApp: <a href="https://wa.me/2349065713645" target="_blank" rel="noopener">+234 906 571 3645</a> | © 2026–2027 LinkaMed, an iPace Concepts Venture Lab project.</p>
  </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/2349065713645" target="_blank" rel="noopener" aria-label="Message LinkaMed on WhatsApp" title="Message us on WhatsApp"><span style="color:#0F172A"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1.2-1.2 2 1-.4 1.4c-3.6.4-7.9-3.9-7.5-7.5L10.2 7l1 2z"/></svg></span></a>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
