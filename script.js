@@ -1,4 +1,4 @@
-// LinkaMed shared script — used by index.html and research.html
+// LinkaMed shared script — used by all pages
 (function(){
  // Mobile menu
  var btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
@@ -31,16 +31,16 @@
   });
  }
 
- // Google Form embed (research.html) — links are set in research.html
- var w=document.getElementById('frameWrap');
- if(w){
-  var url=w.getAttribute('data-form-embed'),ok=url&&url.indexOf('YOUR_')!==0;
-  if(ok){var fr=document.createElement('iframe');fr.src=url;fr.title='LinkaMed field research survey';fr.loading='lazy';w.innerHTML='';w.appendChild(fr)}
-  var l=document.getElementById('formLink');
-  if(l&&l.getAttribute('href').indexOf('YOUR_')===0){
-   l.href=ok?url.replace('?embedded=true',''):'mailto:'+email+'?subject=LinkaMed%20Research%20Survey';
+ // Survey cards (research.html): until a real Google Form link is pasted, show "Opening soon"
+ document.querySelectorAll('.form-card').forEach(function(card){
+  if(card.getAttribute('href').indexOf('YOUR_')===0){
+   card.classList.add('soon');
+   card.href='mailto:'+email+'?subject='+encodeURIComponent('LinkaMed survey');
+   card.removeAttribute('target');
+   var go=card.querySelector('.fc-go');
+   if(go){go.innerHTML='Survey opening soon. Email us instead <span aria-hidden="true">→</span>'}
   }
- }
+ });
 
  // Flip card (index.html)
  var card=document.getElementById('cardFlip');
