@@ -1,4 +1,4 @@
-/* LinkaMed shared styles — used by index.html and research.html */
+/* LinkaMed shared styles — used by all pages */
 :root{--white:#FFFFFF;--slate:#F8FAFC;--navy:#0F172A;--teal:#0D9488;--teal-dk:#0B7A70;--crimson:#DC2626;--muted:#475569;--line:#E2E8F0;--r:12px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -201,9 +201,58 @@ footer p+p{margin-top:6px}
  .flip-inner{transition:none}
 }
 
-/* ---------- nav: room for the Product Demo link ---------- */
-@media (min-width:1121px){.nav ul{gap:16px}.nav ul a{font-size:.9rem}}
-@media (max-width:1120px){
+/* ---------- four survey cards (research.html) ---------- */
+.form-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+@media (max-width:760px){.form-cards{grid-template-columns:1fr}}
+.form-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:26px;text-decoration:none;color:var(--navy);box-shadow:0 6px 20px rgba(15,23,42,.05);transition:transform .15s,border-color .15s,box-shadow .15s}
+.form-card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 12px 28px rgba(13,148,136,.15)}
+.form-card .fc-ic{width:52px;height:52px;border-radius:12px;background:#ECFDF9;display:grid;place-items:center;margin-bottom:4px}
+.form-card h3{font-size:1.2rem;margin:0}
+.form-card p{color:var(--muted);flex:1}
+.fc-go{display:flex;align-items:baseline;gap:8px;font-weight:800;color:var(--teal-dk);margin-top:8px}
+.fc-go small{font-weight:600;color:var(--muted);margin-left:auto}
+.form-card.soon{border-style:dashed}
+.form-card.soon .fc-go{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.form-card{transition:none}.form-card:hover{transform:none}}
+.form-cards + .snote{margin:22px 0 0}
+
+/* ---------- landing: research call-to-action ---------- */
+.announce{display:flex;gap:10px 16px;flex-wrap:wrap;justify-content:center;align-items:center;background:var(--navy);color:#E2E8F0;text-decoration:none;font-size:.9rem;padding:9px 16px;text-align:center}
+.announce:hover{background:#17233f}
+.live{display:inline-flex;align-items:center;gap:8px;background:#134E4A;color:#99F6E4;font-weight:700;font-size:.8rem;padding:3px 12px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:#34D399;display:inline-block;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.btn-big{padding:15px 26px;font-size:1.05rem;box-shadow:0 8px 20px rgba(13,148,136,.3)}
+.hero-note{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:.93rem;color:var(--muted);max-width:52ch}
+.hero-note .dot{margin-top:8px;flex:none}
+.part{background:linear-gradient(160deg,#0F172A 0%,#0B3B3A 100%);color:#fff;position:relative;padding-top:110px;overflow:hidden}
+.part .wave{position:absolute;top:-1px;left:0;width:100%;height:60px;display:block}
+.part::after{content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.35),transparent 70%);pointer-events:none}
+.part-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;position:relative;z-index:1}
+@media (max-width:900px){.part-grid{grid-template-columns:1fr}}
+.live-dark{margin-bottom:16px}
+.part h2{color:#fff}
+.part .lead{color:#CBD5E1}
+.part-facts{list-style:none;display:flex;gap:28px;margin:26px 0 22px;flex-wrap:wrap}
+.part-facts li{display:grid}.part-facts strong{font-size:1.7rem;color:#5EEAD4;line-height:1.1}.part-facts span{font-size:.85rem;color:#94A3B8}
+.part-more{color:#5EEAD4;font-weight:700;text-decoration:none}.part-more:hover{text-decoration:underline}
+.paths{display:grid;gap:12px}
+.paths-h{font-weight:700;color:#E2E8F0;margin-bottom:2px}
+.path{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 18px;text-decoration:none;color:#fff;transition:transform .15s,background .15s,border-color .15s}
+.path:hover,.path:focus-visible{background:rgba(13,148,136,.28);border-color:#5EEAD4;transform:translateX(6px)}
+.path-ic{width:48px;height:48px;border-radius:12px;background:rgba(94,234,212,.15);color:#5EEAD4;display:grid;place-items:center}
+.path-t{display:grid}.path-t small{color:#94A3B8;font-size:.85rem}
+.path-go{font-size:1.4rem;color:#5EEAD4}
+@media (prefers-reduced-motion:reduce){.path{transition:none}.path:hover{transform:none}}
+.eyebrow{display:inline-block;background:#134E4A;color:#99F6E4;font-weight:700;font-size:.8rem;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+
+/* ---------- nav fit ---------- */
+.nav ul{gap:18px}
+.nav ul a,.nav .btn,.logo{white-space:nowrap}
+.nav .btn{padding:10px 18px;font-size:.95rem}
+@media (max-width:1180px){
  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#fff;padding:16px 20px;border-bottom:1px solid var(--line)}
  .nav ul.open{display:flex}.menu-btn{display:block}.nav .btn{display:none}
 }
+.nav .logo{margin-right:16px}
